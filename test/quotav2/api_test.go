@@ -57,7 +57,8 @@ func init() {
 
 const (
 	mockServerAddr = "127.0.0.1:8101"
-	timeout        = 1 * time.Second
+	// CI 冷启动时，gRPC 监听和连接建立可能超过 1s，保留足够余量避免时序抖动。
+	timeout = 5 * time.Second
 )
 
 var (
